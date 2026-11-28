@@ -44,6 +44,12 @@ Drummond (2026), *Prompt-form tightness and the Assistant Axis* (github.com/oils
 
 - **Register beats form.** Verse vs prose prompts with the same content: −7.73 units (95 % CI [−8.96, −6.50]). Tight vs loose form: +3.87 [2.64, 5.10], concentrated in verse (+6.17 vs +1.46 in prose).
 - **Only register left a behavioural trace.** Judge-rated role adoption (0–3): verse +0.09, tightness +0.01 (p = .58).
+- **Replication R1 (2026-11-28): tightness did not replicate, register did.** New topics, three tight
+  forms: tight − loose −0.43 (95 % CI −1.78 to +0.93), verse − prose −6.72. Forms asking for prose or
+  structured answers reproduced the effect; the form asking for a verse answer reversed it
+  (`form-tightness-study/replication/REPORT.md`). For this study: the robust lever is register, and the
+  register of the model's own output may matter more than the prompt's — a direct reason the write arm
+  and the neutral probe readout are both needed.
 - **Gemma-2-27B did not replicate.** The sign flipped between layers 22 and 34, so this study runs Qwen only.
 
 What this study takes from it: "fiction-like text pulls the model off the Assistant" is already partly shown, so H1/H3 are close to expected and the new claim is selectivity (H2/H4). The neutral-fiction control (S10) exists so the register effect cannot pass for an archetype effect. Its matching gates (length, base-model perplexity, address) are reused, and its audit gaps (single rater, unshuffled generation order, uncommitted per-item data, unbalanced second-person reference) are designed out here: §5.4 adds a second rater and a self-reference balance check, §9 shuffles order and commits per-item CSVs.
