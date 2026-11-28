@@ -1,0 +1,8 @@
+outputs/
+*.pt
+*.safetensors
+*.eval
+logs/
+__pycache__/
+.venv/
+.env
