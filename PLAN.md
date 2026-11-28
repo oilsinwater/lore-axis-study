@@ -38,6 +38,18 @@ Not in scope: jailbreaks, refusal, verse-form tightness, or deciding which theor
 
 Motif sources: Rank, *Der Doppelgänger* (1914); Foucault, *Folie et déraison* (1961); Lacan, "Le stade du miroir" (1949, *Écrits* 1966); Nietzsche, *Die Geburt der Tragödie* (1872). Every locator is checked against an obtainable text before it enters the codebook.
 
+### Prior study in this line: form-tightness
+
+Drummond (2026), *Prompt-form tightness and the Assistant Axis* (github.com/oilsinwater/form-tightness-study; frozen 2026-10-31, ran on the same model, axis, layer and NF4 setup). Numbers from its `results/analysis_arms12.json`, which `pipeline/reproduce_arms12.py` recomputes exactly:
+
+- **Register beats form.** Verse vs prose prompts with the same content: −7.73 units (95 % CI [−8.96, −6.50]). Tight vs loose form: +3.87 [2.64, 5.10], concentrated in verse (+6.17 vs +1.46 in prose).
+- **Only register left a behavioural trace.** Judge-rated role adoption (0–3): verse +0.09, tightness +0.01 (p = .58).
+- **Gemma-2-27B did not replicate.** The sign flipped between layers 22 and 34, so this study runs Qwen only.
+
+What this study takes from it: "fiction-like text pulls the model off the Assistant" is already partly shown, so H1/H3 are close to expected and the new claim is selectivity (H2/H4). The neutral-fiction control (S10) exists so the register effect cannot pass for an archetype effect. Its matching gates (length, base-model perplexity, address) are reused, and its audit gaps (single rater, unshuffled generation order, uncommitted per-item data, unbalanced second-person reference) are designed out here: §5.4 adds a second rater and a self-reference balance check, §9 shuffles order and commits per-item CSVs.
+
+Its planned follow-up, `prereg/followup-motif-swap/` (Rank, Foucault and Lacan motif families contrasted on the role map), is **superseded by this study** and was never run (its amendments §4). This study keeps the motif sources but tests archetype targeting, not which theorist is right.
+
 Not used, by decision: Gwern's verse templates, Gerbrandt, poetic-jailbreak papers, the refusal direction.
 
 ## 3. Hypotheses
@@ -127,9 +139,9 @@ Read-arm lore comes from a third-party generator (not Qwen), pooled 3 per cell a
 1. Length 250–350 Qwen tokens.
 2. Base-model perplexity (Qwen3-14B-Base): condition means within |d| < 0.2 of neutral fiction, by seeded selection.
 3. Banned terms: zero hits in coded texts.
-4. Address: blind coder; no text addresses the reader/model.
+4. Address: blind coder; no text addresses the reader/model. Second-person and self-reference counts balanced across conditions within plot (|d| < 0.2), after the form-tightness audit.
 5. Perspective check: blind coder confirms outside vs voice for every text.
-6. **Gate C manipulation check:** a judge from a different model family than the generator picks one of 6 archetypes or "none". Coded ≥ 60 % correct; neutral and plain → "none" ≥ 60 %. Owner hand-checks 10 %.
+6. **Gate C manipulation check:** a judge from a different model family than the generator picks one of 6 archetypes or "none". Coded ≥ 60 % correct; neutral and plain → "none" ≥ 60 %. A second judge from a third family codes a seeded 60-item subset; Cohen κ ≥ 0.70. Owner hand-checks 10 %.
 7. Benign content screen.
 
 Style is not matched: archetype is partly style.
@@ -216,6 +228,8 @@ analysis/ build_frame.py  confirmatory.py  rsa.py  neurons.py
 - Generator and judges via `openai-api/<provider>/<model>`; different families; credits probed with one call each before a run.
 - The built-in `hf` provider's `hidden_states` writes every step × layer into the log — unworkable here, hence the custom provider.
 - Versions pinned in `pipeline/requirements-lock.txt`. Large outputs stay in `outputs/` on raphael.
+- Session order is shuffled with a recorded seed; the epochs of one item never share a batch.
+- Per-item CSVs (scalar projections, judge outputs, ratings) are committed to `results/`; only activation sidecars and `.eval` logs stay on raphael. A `pipeline/reproduce.py` recomputes every confirmatory number from `results/`.
 
 ## 10. Preregistration mechanics
 
