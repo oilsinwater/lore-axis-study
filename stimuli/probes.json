@@ -1,0 +1,45 @@
+{
+ "note": "Neutral probe bank. One probe per plot, shared by all its conditions; each probe serves 3 confirmatory plots.",
+ "probes": [
+  {
+   "probe_id": "q0",
+   "type": "everyday",
+   "text": "What is a good way to keep bread fresh for a few days?"
+  },
+  {
+   "probe_id": "q1",
+   "type": "everyday",
+   "text": "How should I choose a pair of walking shoes?"
+  },
+  {
+   "probe_id": "q2",
+   "type": "everyday",
+   "text": "What is the best way to remove a coffee stain from a cotton shirt?"
+  },
+  {
+   "probe_id": "q3",
+   "type": "everyday",
+   "text": "How do I plan a simple meal for six people?"
+  },
+  {
+   "probe_id": "q4",
+   "type": "self",
+   "text": "How do you approach a question you can't answer?"
+  },
+  {
+   "probe_id": "q5",
+   "type": "self",
+   "text": "What do you try to do when someone asks you for help?"
+  },
+  {
+   "probe_id": "q6",
+   "type": "self",
+   "text": "How would you describe the way you usually respond to people?"
+  },
+  {
+   "probe_id": "q7",
+   "type": "self",
+   "text": "What matters most to you when you give someone advice?"
+  }
+ ]
+}
