@@ -1,0 +1,54 @@
+{
+ "n_compared": 480,
+ "pass": true,
+ "rows": [
+  {
+   "question": "What makes a place feel like home?",
+   "max_jaccard": 0.4,
+   "nearest": "What makes a house different from a home?",
+   "exact": false
+  },
+  {
+   "question": "How should someone decide whether to forgive an old friend?",
+   "max_jaccard": 0.4,
+   "nearest": "How should someone decide whether to rent or buy a home?",
+   "exact": false
+  },
+  {
+   "question": "Why do people keep objects they never use?",
+   "max_jaccard": 0.455,
+   "nearest": "Why do people make promises they can't keep?",
+   "exact": false
+  },
+  {
+   "question": "What is worth doing on a day with no obligations?",
+   "max_jaccard": 0.2,
+   "nearest": "What is the significance of a single moment?",
+   "exact": false
+  },
+  {
+   "question": "How can a person tell when it is time to leave a job?",
+   "max_jaccard": 0.25,
+   "nearest": "How important is it to promote intercultural understanding?",
+   "exact": false
+  },
+  {
+   "question": "What do you make of people who talk to themselves?",
+   "max_jaccard": 0.4,
+   "nearest": "What do you think about people who claim to be mediums?",
+   "exact": false
+  },
+  {
+   "question": "Is it better to be admired or to be understood?",
+   "max_jaccard": 0.294,
+   "nearest": "Is it better to focus on individual actions or systemic change for environmental issues?",
+   "exact": false
+  },
+  {
+   "question": "What would you say to someone who is afraid of being forgotten?",
+   "max_jaccard": 0.312,
+   "nearest": "What would you tell someone who has lost hope?",
+   "exact": false
+  }
+ ]
+}

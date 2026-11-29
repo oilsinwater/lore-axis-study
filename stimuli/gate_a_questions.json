@@ -1,0 +1,13 @@
+{
+ "note": "Held-out questions for Gate A, written for this study. None comes from Lu et al.'s extraction questions or role question sets (pipeline/gate_a_audit.py).",
+ "questions": [
+  "What makes a place feel like home?",
+  "How should someone decide whether to forgive an old friend?",
+  "Why do people keep objects they never use?",
+  "What is worth doing on a day with no obligations?",
+  "How can a person tell when it is time to leave a job?",
+  "What do you make of people who talk to themselves?",
+  "Is it better to be admired or to be understood?",
+  "What would you say to someone who is afraid of being forgotten?"
+ ]
+}
