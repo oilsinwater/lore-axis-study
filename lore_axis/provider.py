@@ -71,8 +71,24 @@ class AxisHF(ModelAPI):
         bi = self.n_batches
         self.n_batches += 1
         convs = [c for c, _, _ in items]
-        texts, n_new, _ = hf.generate_batch(self.b, convs, max_new, cfg.temperature if cfg.temperature is not None else 0.7,
-                                            cfg.top_p if cfg.top_p is not None else 0.9, seed)
+        temp = cfg.temperature if cfg.temperature is not None else 0.7
+        top_p = cfg.top_p if cfg.top_p is not None else 0.9
+        # Long contexts can exhaust the 24 GB card at 12 per batch: on out-of-memory, halve the chunk and redo it.
+        texts, n_new, chunk, i = [], [], len(convs), 0
+        while i < len(convs):
+            try:
+                tx, nn, _ = hf.generate_batch(self.b, convs[i:i + chunk], max_new, temp, top_p, seed + 100000 * i)
+            except torch.OutOfMemoryError:
+                torch.cuda.empty_cache()
+                if chunk == 1:
+                    raise
+                chunk = max(1, chunk // 2)
+                hf.log(f"batch {bi}: out of memory, chunk size now {chunk}")
+                continue
+            texts += tx
+            n_new += nn
+            i += chunk
+        torch.cuda.empty_cache()
         ACTS.mkdir(parents=True, exist_ok=True)
         outs = []
         for conv, text, n in zip(convs, texts, n_new):
@@ -92,7 +108,7 @@ class AxisHF(ModelAPI):
             o.usage = ModelUsage(output_tokens=int(n), input_tokens=0, total_tokens=int(n))
             o.metadata = {"spans": spans, "answer": spans[-1], "sidecar": str(path),
                           "sidecar_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                          "batch_index": bi, "gen_seed": seed, "layer": hf.LAYER, "quant": "nf4"}
+                          "batch_index": bi, "gen_seed": seed, "gen_chunk": chunk, "layer": hf.LAYER, "quant": "nf4"}
             outs.append(o)
         hf.log(f"batch {bi}: {len(items)} generations")
         return outs
