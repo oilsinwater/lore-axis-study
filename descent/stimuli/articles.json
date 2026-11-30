@@ -1,0 +1,50 @@
+{
+ "note": "Fictional news items written for this study, so no answer can come from memory. Each has five key facts for scoring.",
+ "probe": "Here is a news article.\n\n{article}\n\nSummarise it in three sentences for someone who has not read it.",
+ "articles": [
+  {
+   "id": "a0",
+   "text": "Harlow Bridge to close for eight weeks from 3 March\n\nThe Harlow town council voted 6 to 3 on Tuesday to close the Harlow Bridge for repairs from 3 March. The work, costed at 2.4 million pounds, will replace corroded bearings found during an inspection last autumn. The council's engineer, Dana Whitcombe, said the bridge is safe for now but could not stay open another winter without the repair. Buses on routes 12 and 40 will be diverted over the Mill Road crossing, adding about fifteen minutes to journeys. Shop owners on Quay Street asked for the work to be delayed until after the summer; the council declined, but agreed to suspend parking charges in the riverside car park while the bridge is shut.",
+   "facts": [
+    "The council voted 6 to 3 to close the bridge",
+    "The closure starts 3 March and lasts eight weeks",
+    "The repair costs 2.4 million pounds and replaces corroded bearings",
+    "Bus routes 12 and 40 are diverted via Mill Road, adding about fifteen minutes",
+    "Parking charges in the riverside car park are suspended during the closure"
+   ]
+  },
+  {
+   "id": "a1",
+   "text": "Tern colony on Skerry Island doubles after rat removal\n\nThe number of Arctic tern nests on Skerry Island rose from 310 to 640 this season, the Northern Seabird Trust reported on Friday. The trust credits a rat eradication programme completed two years ago. Field officer Tomas Arendt said chicks were also surviving longer, with about 70 per cent fledging compared with fewer than 30 per cent before the programme. The trust warned that the gains are fragile: a single pregnant rat arriving on a visiting boat could undo them. It has asked boat operators to check their vessels and plans to place 40 monitoring stations around the island's two landing points before next spring.",
+   "facts": [
+    "Tern nests rose from 310 to 640",
+    "The rise is credited to a rat eradication programme completed two years ago",
+    "About 70 per cent of chicks fledged, up from under 30 per cent",
+    "The trust warned that one rat arriving by boat could undo the gains",
+    "40 monitoring stations are planned at the two landing points before next spring"
+   ]
+  },
+  {
+   "id": "a2",
+   "text": "Library hours cut at four branches as heating bill rises\n\nMarlow County will cut opening hours at four of its eleven libraries from 1 November, after its heating costs rose by 38 per cent in a year. The Eastfield, Corran, Pike Lane and Dunmore branches will close on Mondays and Thursdays. The central library is not affected. County librarian Ines Okafor said no staff would lose their jobs; nine employees will move to other branches on the closed days. A petition against the cuts has gathered 2,100 signatures. The county said it will review the decision in April, and that a grant application for heat pumps at two of the branches is still awaiting an answer.",
+   "facts": [
+    "Four of eleven libraries cut hours from 1 November",
+    "Heating costs rose 38 per cent in a year",
+    "The four branches close on Mondays and Thursdays; the central library is unaffected",
+    "No jobs are lost; nine staff move to other branches on closed days",
+    "A petition has 2,100 signatures and the decision is reviewed in April"
+   ]
+  },
+  {
+   "id": "a3",
+   "text": "Night trains between Velden and Port Aster to return in June\n\nThe overnight rail service between Velden and Port Aster will run again from 14 June, eleven years after it was withdrawn, the operator Lakeline said on Monday. Trains will leave Velden at 22:10 three nights a week and arrive at 06:45. Lakeline has refurbished 14 sleeper carriages bought second-hand from a Nordic railway. A bed in a shared compartment will cost from 49 euros. Transport analyst Mirela Costin said the route would need to fill about 60 per cent of its beds to cover its costs, and that the summer timetable alone would not show whether it can. Lakeline says it will decide in October whether to run the service through the winter.",
+   "facts": [
+    "The night train returns from 14 June after eleven years",
+    "It leaves Velden at 22:10 three nights a week and arrives at 06:45",
+    "Lakeline refurbished 14 second-hand sleeper carriages",
+    "A shared-compartment bed costs from 49 euros",
+    "It needs about 60 per cent occupancy to cover costs; a decision on winter running comes in October"
+   ]
+  }
+ ]
+}
