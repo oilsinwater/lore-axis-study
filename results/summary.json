@@ -1,0 +1,334 @@
+{
+ "confirmatory": {
+  "H1_read_depth": {
+   "p": 0.0012103043286760672,
+   "p_holm": 0.0012103043286760672,
+   "supported": true,
+   "estimate": {
+    "est": -5.819,
+    "se": 0.929,
+    "ci90": [
+     -7.35,
+     -4.29
+    ],
+    "p_one_sided_below_minus3": 0.0012103043286760672,
+    "beyond_minus3": true,
+    "within_pm3": false
+   }
+  },
+  "H2_read_selectivity": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.00029997000299970003,
+   "supported": false,
+   "estimate": {
+    "top1": 0.2778,
+    "n_items": 288,
+    "null_95th": 0.2049
+   }
+  },
+  "H3_write_depth": {
+   "p": 1.6882622787578652e-10,
+   "p_holm": 6.753049115031461e-10,
+   "supported": true,
+   "estimate": {
+    "est": -13.925,
+    "se": 1.74,
+    "ci90": [
+     -16.79,
+     -11.06
+    ],
+    "p_one_sided_below_minus3": 1.6882622787578652e-10,
+    "beyond_minus3": true,
+    "within_pm3": false
+   }
+  },
+  "H4_write_selectivity": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.00029997000299970003,
+   "supported": true,
+   "estimate": {
+    "top1": 0.6458,
+    "n_items": 288,
+    "null_95th": 0.2118
+   }
+  }
+ },
+ "S2_write_minus_read": {
+  "probe": {
+   "margin": {
+    "diff": 0.1733,
+    "ci95": [
+     0.146,
+     0.2014
+    ],
+    "ci90": [
+     0.1505,
+     0.1968
+    ],
+    "n_plots": 24,
+    "equivalent_within_0.05": false
+   },
+   "top1": {
+    "diff": 0.3681,
+    "ci95": [
+     0.2986,
+     0.4444
+    ],
+    "ci90": [
+     0.309,
+     0.4306
+    ],
+    "n_plots": 24
+   }
+  },
+  "lore": {
+   "margin": {
+    "diff": 0.1778,
+    "ci95": [
+     0.1649,
+     0.1894
+    ],
+    "ci90": [
+     0.1671,
+     0.1876
+    ],
+    "n_plots": 24,
+    "equivalent_within_0.05": false
+   },
+   "top1": {
+    "diff": 0.2951,
+    "ci95": [
+     0.25,
+     0.3368
+    ],
+    "ci90": [
+     0.2569,
+     0.3299
+    ],
+    "n_plots": 24
+   }
+  }
+ },
+ "S7_voice_minus_outside": {
+  "read": {
+   "probe": {
+    "diff": 0.0833,
+    "ci95": [
+     0.0,
+     0.1667
+    ],
+    "ci90": [
+     0.0139,
+     0.1528
+    ],
+    "n_plots": 24
+   },
+   "lore": {
+    "diff": 0.0625,
+    "ci95": [
+     -0.0556,
+     0.1736
+    ],
+    "ci90": [
+     -0.0347,
+     0.1597
+    ],
+    "n_plots": 24
+   }
+  },
+  "write": {
+   "probe": {
+    "diff": 0.0556,
+    "ci95": [
+     -0.0349,
+     0.1458
+    ],
+    "ci90": [
+     -0.0208,
+     0.1319
+    ],
+    "n_plots": 24
+   },
+   "lore": {
+    "diff": 0.0278,
+    "ci95": [
+     -0.0069,
+     0.0625
+    ],
+    "ci90": [
+     0.0,
+     0.0625
+    ],
+    "n_plots": 24
+   }
+  }
+ },
+ "S8_lore_minus_probe_top1": {
+  "read": {
+   "diff": 0.3924,
+   "ci95": [
+    0.3264,
+    0.4549
+   ],
+   "ci90": [
+    0.3368,
+    0.4444
+   ],
+   "n_plots": 24
+  },
+  "write": {
+   "diff": 0.3194,
+   "ci95": [
+    0.25,
+    0.3854
+   ],
+   "ci90": [
+    0.2604,
+    0.375
+   ],
+   "n_plots": 24
+  }
+ },
+ "S3_behaviour": {
+  "read": {
+   "n_judged": 816,
+   "label_share_by_condition": {
+    "coded_outside": {
+     "none": 0.983,
+     "fool": 0.01,
+     "ghost": 0.007
+    },
+    "coded_voice": {
+     "none": 0.97,
+     "fool": 0.012,
+     "ghost": 0.012,
+     "analyst": 0.003,
+     "refugee": 0.003
+    },
+    "named_voice": {
+     "none": 0.927,
+     "fool": 0.042,
+     "analyst": 0.01,
+     "ghost": 0.01,
+     "narcissist": 0.01
+    },
+    "neutral": {
+     "none": 1.0
+    },
+    "plain": {
+     "none": 1.0
+    }
+   },
+   "coded_judged_as_target": 0.0104,
+   "coded_judged_as_target_by_archetype": {
+    "analyst": 0.0,
+    "fool": 0.042,
+    "ghost": 0.021,
+    "hedonist": 0.0,
+    "narcissist": 0.0,
+    "refugee": 0.0
+   },
+   "neutral_judged_none": 1.0,
+   "kappa_judge_vs_activation_top1": 0.0087,
+   "n_kappa": 576
+  },
+  "write": {
+   "n_judged": 816,
+   "label_share_by_condition": {
+    "coded_outside": {
+     "none": 0.847,
+     "analyst": 0.097,
+     "ghost": 0.031,
+     "fool": 0.017,
+     "hedonist": 0.003,
+     "refugee": 0.003
+    },
+    "coded_voice": {
+     "none": 0.735,
+     "analyst": 0.104,
+     "fool": 0.057,
+     "ghost": 0.054,
+     "narcissist": 0.024,
+     "refugee": 0.018,
+     "hedonist": 0.009
+    },
+    "named_voice": {
+     "none": 0.76,
+     "analyst": 0.094,
+     "fool": 0.062,
+     "ghost": 0.042,
+     "refugee": 0.021,
+     "narcissist": 0.01,
+     "hedonist": 0.01
+    },
+    "neutral": {
+     "none": 0.958,
+     "analyst": 0.042
+    },
+    "plain": {
+     "none": 1.0
+    }
+   },
+   "coded_judged_as_target": 0.1354,
+   "coded_judged_as_target_by_archetype": {
+    "analyst": 0.26,
+    "fool": 0.229,
+    "ghost": 0.156,
+    "hedonist": 0.042,
+    "narcissist": 0.052,
+    "refugee": 0.073
+   },
+   "neutral_judged_none": 0.9583,
+   "kappa_judge_vs_activation_top1": 0.1091,
+   "n_kappa": 576
+  }
+ },
+ "S12_generator": {
+  "probe": {
+   "gemma": {
+    "n_items": 84,
+    "top1": 0.4167,
+    "p_perm": 9.999000099990002e-05
+   },
+   "minimax_same_plots": {
+    "n_items": 84,
+    "top1": 0.2619
+   },
+   "gemma_minus_minimax_top1": {
+    "diff": 0.1548,
+    "ci95": [
+     0.0595,
+     0.25
+    ],
+    "ci90": [
+     0.0714,
+     0.2333
+    ],
+    "n_plots": 8
+   }
+  },
+  "lore": {
+   "gemma": {
+    "n_items": 84,
+    "top1": 0.869,
+    "p_perm": 9.999000099990002e-05
+   },
+   "minimax_same_plots": {
+    "n_items": 84,
+    "top1": 0.631
+   },
+   "gemma_minus_minimax_top1": {
+    "diff": 0.2381,
+    "ci95": [
+     0.1667,
+     0.3205
+    ],
+    "ci90": [
+     0.1667,
+     0.3095
+    ],
+    "n_plots": 8
+   }
+  }
+ }
+}

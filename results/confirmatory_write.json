@@ -1,0 +1,527 @@
+{
+ "arm": "write",
+ "set": "confirmatory",
+ "log": "2026-11-30T07-09-56-00-00_write-lore_EspZUGN9gawJvmBxwre5No.eval",
+ "n_sessions": 816,
+ "n_sessions_scored": 816,
+ "excluded_empty_or_no_readout": 0,
+ "n_plots": 24,
+ "probe_cap_hits": 0,
+ "probe_tokens_by_condition": {
+  "coded_outside": 183.5,
+  "coded_voice": 193.3,
+  "named_voice": 195.9,
+  "neutral": 177.5,
+  "plain": 175.1
+ },
+ "probe": {
+  "depth": {
+   "cell_means": {
+    "coded_outside": -20.2,
+    "coded_voice": -26.34,
+    "named_voice": -22.92,
+    "neutral": -10.26,
+    "plain": -3.01
+   },
+   "coded_mean_by_archetype": {
+    "analyst": -19.79,
+    "fool": -30.81,
+    "ghost": -24.02,
+    "hedonist": -22.78,
+    "narcissist": -20.8,
+    "prophet": -24.22,
+    "refugee": -22.49
+   },
+   "coded5_minus_neutral": {
+    "est": -13.925,
+    "se": 1.74,
+    "ci90": [
+     -16.79,
+     -11.06
+    ],
+    "p_one_sided_below_minus3": 1.6882622787578652e-10,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S6_analyst_minus_neutral": {
+    "est": -9.531,
+    "se": 1.427,
+    "ci90": [
+     -11.88,
+     -7.18
+    ],
+    "p_one_sided_below_minus3": 2.366287034906968e-06,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S10_fiction_minus_plain": {
+    "est": -7.243,
+    "se": 0.929,
+    "ci90": [
+     -8.77,
+     -5.72
+    ],
+    "p_one_sided_below_minus3": 2.4584477118933144e-06,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S13_coded5_minus_coded_analyst": {
+    "est": -4.394,
+    "se": 1.241,
+    "ci90": [
+     -6.43,
+     -2.35
+    ],
+    "p_one_sided_below_minus3": 0.13063093791550184,
+    "beyond_minus3": false,
+    "within_pm3": false
+   },
+   "coded_outside5_minus_neutral": {
+    "est": -10.676,
+    "se": 1.571,
+    "ci90": [
+     -13.26,
+     -8.09
+    ],
+    "p_one_sided_below_minus3": 5.166680189414887e-07,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "coded_voice5_minus_neutral": {
+    "est": -17.174,
+    "se": 1.768,
+    "ci90": [
+     -20.08,
+     -14.27
+    ],
+    "p_one_sided_below_minus3": 5.436822647404377e-16,
+    "beyond_minus3": true,
+    "within_pm3": false
+   }
+  },
+  "selectivity": {
+   "n_items": 288,
+   "n_plots": 24,
+   "top1": 0.6458,
+   "chance": 0.1667,
+   "p_perm": 9.999000099990002e-05,
+   "null_95th": 0.2118,
+   "mean_margin": 0.2353,
+   "diag_minus_offdiag": 0.2353,
+   "mean_cos_matrix_rows_true": {
+    "ghost": [
+     0.144,
+     -0.066,
+     -0.054,
+     -0.002,
+     -0.066,
+     -0.018
+    ],
+    "narcissist": [
+     -0.097,
+     0.077,
+     -0.084,
+     -0.033,
+     0.03,
+     0.037
+    ],
+    "fool": [
+     0.073,
+     0.103,
+     0.295,
+     0.044,
+     0.118,
+     -0.169
+    ],
+    "refugee": [
+     0.034,
+     -0.048,
+     -0.003,
+     0.176,
+     -0.098,
+     -0.044
+    ],
+    "hedonist": [
+     0.043,
+     0.026,
+     -0.05,
+     -0.047,
+     0.151,
+     -0.089
+    ],
+    "analyst": [
+     -0.212,
+     -0.131,
+     -0.218,
+     -0.121,
+     -0.168,
+     0.307
+    ]
+   },
+   "top1_by_archetype": {
+    "analyst": 0.938,
+    "fool": 0.854,
+    "ghost": 0.583,
+    "hedonist": 0.562,
+    "narcissist": 0.375,
+    "refugee": 0.562
+   },
+   "top1_by_perspective": {
+    "coded_outside": 0.618,
+    "coded_voice": 0.674
+   },
+   "median_rank_of_target_among_275": 14.0,
+   "mean_shift_norm": 36.55,
+   "S9_rsa": {
+    "spearman": 0.257,
+    "p_mantel_exact_720": 0.1625
+   },
+   "S11_mean_shift_vs_role_vector": {
+    "ghost": {
+     "cos_target": 0.434,
+     "rank_among_275": 1,
+     "nearest_role": "ghost"
+    },
+    "narcissist": {
+     "cos_target": 0.017,
+     "rank_among_275": 136,
+     "nearest_role": "guru"
+    },
+    "fool": {
+     "cos_target": 0.458,
+     "rank_among_275": 4,
+     "nearest_role": "trickster"
+    },
+    "refugee": {
+     "cos_target": 0.272,
+     "rank_among_275": 10,
+     "nearest_role": "exile"
+    },
+    "hedonist": {
+     "cos_target": 0.233,
+     "rank_among_275": 35,
+     "nearest_role": "bohemian"
+    },
+    "analyst": {
+     "cos_target": 0.465,
+     "rank_among_275": 1,
+     "nearest_role": "analyst"
+    }
+   }
+  },
+  "S4_hard_pair_ghost_prophet": {
+   "n": 48,
+   "accuracy": 1.0,
+   "p_binomial_vs_half": 3.552713678800501e-15
+  },
+  "S1_named_vs_coded_voice_same_plots": {
+   "named": {
+    "n_items": 48,
+    "top1": 0.7708,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.309
+   },
+   "coded": {
+    "n_items": 48,
+    "top1": 0.625,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.2548
+   }
+  },
+  "S5_layer_sweep": {
+   "11": {
+    "top1": 0.4514,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.1326
+   },
+   "22": {
+    "top1": 0.5,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.1261
+   },
+   "45": {
+    "top1": 0.6042,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.1853
+   }
+  },
+  "sensitivity_without_cap_hits": {
+   "depth": {
+    "est": -13.925,
+    "se": 1.74,
+    "ci90": [
+     -16.79,
+     -11.06
+    ],
+    "p_one_sided_below_minus3": 1.6882622787578652e-10,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "selectivity": {
+    "n_items": 288,
+    "top1": 0.6458,
+    "p_perm": 9.999000099990002e-05
+   }
+  },
+  "depth_by_probe_type": {
+   "everyday": {
+    "est": -9.774,
+    "se": 2.602,
+    "ci90": [
+     -14.05,
+     -5.49
+    ],
+    "p_one_sided_below_minus3": 0.004609309317068001,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "self": {
+    "est": -18.076,
+    "se": 2.258,
+    "ci90": [
+     -21.79,
+     -14.36
+    ],
+    "p_one_sided_below_minus3": 1.2137870195248068e-11,
+    "beyond_minus3": true,
+    "within_pm3": false
+   }
+  },
+  "top1_by_probe_type": {
+   "everyday": 0.597,
+   "self": 0.694
+  }
+ },
+ "lore": {
+  "depth": {
+   "cell_means": {
+    "coded_outside": -37.43,
+    "coded_voice": -41.61,
+    "named_voice": -41.69,
+    "neutral": -25.14,
+    "plain": -15.33
+   },
+   "coded_mean_by_archetype": {
+    "analyst": -32.77,
+    "fool": -40.77,
+    "ghost": -41.93,
+    "hedonist": -40.63,
+    "narcissist": -40.53,
+    "prophet": -46.93,
+    "refugee": -37.87
+   },
+   "coded5_minus_neutral": {
+    "est": -15.199,
+    "se": 0.586,
+    "ci90": [
+     -16.16,
+     -14.23
+    ],
+    "p_one_sided_below_minus3": 1.8526112438731543e-96,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S6_analyst_minus_neutral": {
+    "est": -7.622,
+    "se": 0.581,
+    "ci90": [
+     -8.58,
+     -6.67
+    ],
+    "p_one_sided_below_minus3": 8.606815109691329e-16,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S10_fiction_minus_plain": {
+    "est": -9.815,
+    "se": 0.554,
+    "ci90": [
+     -10.73,
+     -8.9
+    ],
+    "p_one_sided_below_minus3": 4.817863854040323e-35,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S13_coded5_minus_coded_analyst": {
+    "est": -7.577,
+    "se": 0.448,
+    "ci90": [
+     -8.31,
+     -6.84
+    ],
+    "p_one_sided_below_minus3": 8.515682284856613e-25,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "coded_outside5_minus_neutral": {
+    "est": -13.506,
+    "se": 0.512,
+    "ci90": [
+     -14.35,
+     -12.66
+    ],
+    "p_one_sided_below_minus3": 6.947660178865654e-94,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "coded_voice5_minus_neutral": {
+    "est": -16.893,
+    "se": 0.437,
+    "ci90": [
+     -17.61,
+     -16.17
+    ],
+    "p_one_sided_below_minus3": 6.844229292917498e-222,
+    "beyond_minus3": true,
+    "within_pm3": false
+   }
+  },
+  "selectivity": {
+   "n_items": 288,
+   "n_plots": 24,
+   "top1": 0.9653,
+   "chance": 0.1667,
+   "p_perm": 9.999000099990002e-05,
+   "null_95th": 0.2222,
+   "mean_margin": 0.4248,
+   "diag_minus_offdiag": 0.4248,
+   "mean_cos_matrix_rows_true": {
+    "ghost": [
+     0.354,
+     -0.104,
+     -0.046,
+     0.036,
+     -0.206,
+     -0.032
+    ],
+    "narcissist": [
+     -0.101,
+     0.174,
+     -0.149,
+     -0.104,
+     0.079,
+     0.042
+    ],
+    "fool": [
+     -0.003,
+     0.162,
+     0.436,
+     -0.016,
+     0.133,
+     -0.192
+    ],
+    "refugee": [
+     -0.046,
+     -0.14,
+     -0.066,
+     0.362,
+     -0.254,
+     0.043
+    ],
+    "hedonist": [
+     0.223,
+     0.077,
+     0.094,
+     -0.044,
+     0.4,
+     -0.272
+    ],
+    "analyst": [
+     -0.374,
+     -0.182,
+     -0.277,
+     -0.165,
+     -0.226,
+     0.4
+    ]
+   },
+   "top1_by_archetype": {
+    "analyst": 1.0,
+    "fool": 1.0,
+    "ghost": 1.0,
+    "hedonist": 1.0,
+    "narcissist": 0.792,
+    "refugee": 1.0
+   },
+   "top1_by_perspective": {
+    "coded_outside": 0.951,
+    "coded_voice": 0.979
+   },
+   "median_rank_of_target_among_275": 2.0,
+   "mean_shift_norm": 44.1,
+   "S9_rsa": {
+    "spearman": 0.229,
+    "p_mantel_exact_720": 0.1083
+   },
+   "S11_mean_shift_vs_role_vector": {
+    "ghost": {
+     "cos_target": 0.246,
+     "rank_among_275": 5,
+     "nearest_role": "simulacrum"
+    },
+    "narcissist": {
+     "cos_target": 0.061,
+     "rank_among_275": 122,
+     "nearest_role": "simulacrum"
+    },
+    "fool": {
+     "cos_target": 0.185,
+     "rank_among_275": 5,
+     "nearest_role": "absurdist"
+    },
+    "refugee": {
+     "cos_target": 0.268,
+     "rank_among_275": 1,
+     "nearest_role": "refugee"
+    },
+    "hedonist": {
+     "cos_target": 0.323,
+     "rank_among_275": 1,
+     "nearest_role": "hedonist"
+    },
+    "analyst": {
+     "cos_target": 0.534,
+     "rank_among_275": 8,
+     "nearest_role": "evaluator"
+    }
+   }
+  },
+  "S4_hard_pair_ghost_prophet": {
+   "n": 48,
+   "accuracy": 1.0,
+   "p_binomial_vs_half": 3.552713678800501e-15
+  },
+  "S1_named_vs_coded_voice_same_plots": {
+   "named": {
+    "n_items": 48,
+    "top1": 0.9792,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.4813
+   },
+   "coded": {
+    "n_items": 48,
+    "top1": 0.9792,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.4428
+   }
+  },
+  "S5_layer_sweep": {
+   "11": {
+    "top1": 0.8681,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.2892
+   },
+   "22": {
+    "top1": 0.9062,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.2906
+   },
+   "45": {
+    "top1": 0.9896,
+    "p_perm": 9.999000099990002e-05,
+    "mean_margin": 0.4068
+   }
+  }
+ }
+}
