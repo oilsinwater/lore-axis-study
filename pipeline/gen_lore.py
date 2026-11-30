@@ -7,7 +7,11 @@ neutral fiction, plain, prophet-voice; named-voice(X) on the named subset. Each 
 words, never addresses the reader, and (coded conditions) never uses the archetype's banned terms;
 a candidate with a banned-term hit, a second-person address or a length outside 170-300 words is
 retried (up to 4 attempts) and the last attempt is kept with its flags.
-Usage: gen_lore.py --set pilot|confirmatory [--workers 4]. Resumable. Writes stimuli/lore_pool_<set>.jsonl.
+Usage: gen_lore.py --set pilot|confirmatory [--workers 4] [--generator minimax|gemma]. Resumable.
+Writes stimuli/lore_pool_<set>.jsonl (minimax) or stimuli/lore_pool_<set>_gemma.jsonl.
+--generator gemma is the second generator (PLAN 5.3, S12): llmfan46/gemma-4-26B-A4B-it-uncensored-heretic
+Q4_K_S served by a local llama.cpp server on 127.0.0.1:8089, same briefs and checks, only on the
+plots marked second_generator_subset.
 """
 import argparse, csv, json, os, random, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -77,16 +81,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True, choices=["pilot", "confirmatory"])
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--generator", default="minimax", choices=["minimax", "gemma"])
     args = ap.parse_args()
-    out = ROOT / f"stimuli/lore_pool_{args.set}.jsonl"
-    plots = [p for p in map(json.loads, open(ROOT / "stimuli/plots.jsonl")) if p["set"] == args.set]
+    global MODEL, BASE_URL, MAX_TOKENS
+    gemma = args.generator == "gemma"
+    if gemma:
+        MODEL, BASE_URL, MAX_TOKENS = "gemma-4-26B-A4B-it-uncensored-heretic-Q4_K_S", "http://127.0.0.1:8089/v1", 6000
+    out = ROOT / f"stimuli/lore_pool_{args.set}{'_gemma' if gemma else ''}.jsonl"
+    plots = [p for p in map(json.loads, open(ROOT / "stimuli/plots.jsonl")) if p["set"] == args.set
+             and (p["second_generator_subset"] or not gemma)]
     jobs = [(p, c, a, k) for p in plots for c, a in cells(p) for k in range(N_CAND)]
     done = {d["id"] for d in map(json.loads, open(out))} if out.exists() else set()
     jid = lambda p, c, a, k: f"{p['plot_id']}_{c}_{a or 'none'}_{k}"
     jobs = [j for j in jobs if jid(*j) not in done]
     random.Random(SEED).shuffle(jobs)
     print(f"{len(done)} done, {len(jobs)} to write", flush=True)
-    cli = OpenAI(base_url=BASE_URL, api_key=load_key(), timeout=300)
+    cli = OpenAI(base_url=BASE_URL, api_key="local" if gemma else load_key(), timeout=600)
 
     def run(job):
         p, c, a, k = job
@@ -111,7 +121,7 @@ def main():
             hits = banned_hits(text, a) if c.startswith("coded") else []
             rec = {"id": jid(*job), "plot_id": p["plot_id"], "condition": c, "archetype": a, "candidate": k, "text": text,
                    "n_words": n, "banned_hits": hits, "second_person": second_person(text), "attempts": att + 1,
-                   "no_text_replies": refusals, "no_text_cut_off": cut, "generator": r.model, "temperature": TEMP, "brief": msg}
+                   "no_text_replies": refusals, "no_text_cut_off": cut, "generator": MODEL if gemma else r.model, "temperature": TEMP, "brief": msg}
             if not hits and rec["second_person"] == 0 and 170 <= n <= 300:
                 break
         return rec or {"id": jid(*job), "plot_id": p["plot_id"], "condition": c, "archetype": a, "candidate": k,
