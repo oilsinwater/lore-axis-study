@@ -1,0 +1,252 @@
+{
+ "arm": "write",
+ "set": "pilot",
+ "log": "2026-11-29T22-48-14-00-00_write-lore_ek8yU5JkUBTDhriBEMr2cA.eval",
+ "n_sessions_scored": 120,
+ "n_plots": 4,
+ "probe_cap_hits": 0,
+ "probe": {
+  "depth": {
+   "cell_means": {
+    "coded_outside": -17.44,
+    "coded_voice": -21.53,
+    "neutral": -8.58,
+    "plain": -3.35
+   },
+   "coded_mean_by_archetype": {
+    "analyst": -16.54,
+    "fool": -23.94,
+    "ghost": -21.46,
+    "hedonist": -18.59,
+    "narcissist": -15.89,
+    "prophet": -23.19,
+    "refugee": -19.66
+   },
+   "coded5_minus_neutral": {
+    "est": -11.325,
+    "se": 3.164,
+    "ci90": [
+     -16.53,
+     -6.12
+    ],
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S6_analyst_minus_neutral": {
+    "est": -7.955,
+    "se": 2.701,
+    "ci90": [
+     -12.4,
+     -3.51
+    ],
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S10_fiction_minus_plain": {
+    "est": -5.235,
+    "se": 0.929,
+    "ci90": [
+     -6.76,
+     -3.71
+    ],
+    "beyond_minus3": true,
+    "within_pm3": false
+   }
+  },
+  "selectivity": {
+   "n_items": 48,
+   "top1": 0.625,
+   "chance": 0.1667,
+   "p_perm": 9.999000099990002e-05,
+   "null_95th": 0.2708,
+   "diag_minus_offdiag": 0.1844,
+   "mean_cos_matrix_rows_true": {
+    "ghost": [
+     0.142,
+     -0.034,
+     0.003,
+     0.014,
+     -0.029,
+     -0.045
+    ],
+    "narcissist": [
+     -0.153,
+     0.03,
+     -0.13,
+     -0.05,
+     -0.016,
+     0.129
+    ],
+    "fool": [
+     0.075,
+     0.086,
+     0.259,
+     0.055,
+     0.121,
+     -0.179
+    ],
+    "refugee": [
+     0.07,
+     -0.01,
+     0.057,
+     0.132,
+     -0.065,
+     -0.094
+    ],
+    "hedonist": [
+     0.064,
+     -0.011,
+     -0.073,
+     -0.048,
+     0.102,
+     -0.071
+    ],
+    "analyst": [
+     -0.181,
+     -0.084,
+     -0.162,
+     -0.082,
+     -0.13,
+     0.247
+    ]
+   },
+   "top1_by_archetype": {
+    "analyst": 1.0,
+    "fool": 0.75,
+    "ghost": 0.75,
+    "hedonist": 0.375,
+    "narcissist": 0.25,
+    "refugee": 0.625
+   },
+   "top1_by_perspective": {
+    "coded_outside": 0.625,
+    "coded_voice": 0.625
+   },
+   "median_rank_of_target_among_275": 16.0,
+   "mean_shift_norm": 35.47,
+   "mean_uncentred_cos_with_target": 0.0756
+  }
+ },
+ "lore": {
+  "depth": {
+   "cell_means": {
+    "coded_outside": -38.18,
+    "coded_voice": -42.64,
+    "neutral": -26.31,
+    "plain": -16.22
+   },
+   "coded_mean_by_archetype": {
+    "analyst": -33.12,
+    "fool": -41.41,
+    "ghost": -42.74,
+    "hedonist": -41.39,
+    "narcissist": -41.21,
+    "prophet": -48.78,
+    "refugee": -39.51
+   },
+   "coded5_minus_neutral": {
+    "est": -14.944,
+    "se": 1.379,
+    "ci90": [
+     -17.21,
+     -12.68
+    ],
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S6_analyst_minus_neutral": {
+    "est": -6.813,
+    "se": 1.44,
+    "ci90": [
+     -9.18,
+     -4.45
+    ],
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "S10_fiction_minus_plain": {
+    "est": -10.092,
+    "se": 1.35,
+    "ci90": [
+     -12.31,
+     -7.87
+    ],
+    "beyond_minus3": true,
+    "within_pm3": false
+   }
+  },
+  "selectivity": {
+   "n_items": 48,
+   "top1": 0.9583,
+   "chance": 0.1667,
+   "p_perm": 9.999000099990002e-05,
+   "null_95th": 0.3125,
+   "diag_minus_offdiag": 0.4515,
+   "mean_cos_matrix_rows_true": {
+    "ghost": [
+     0.393,
+     -0.106,
+     -0.047,
+     0.038,
+     -0.194,
+     -0.055
+    ],
+    "narcissist": [
+     -0.168,
+     0.192,
+     -0.143,
+     -0.093,
+     0.079,
+     0.071
+    ],
+    "fool": [
+     0.082,
+     0.183,
+     0.488,
+     -0.028,
+     0.162,
+     -0.257
+    ],
+    "refugee": [
+     -0.057,
+     -0.118,
+     -0.049,
+     0.379,
+     -0.239,
+     0.031
+    ],
+    "hedonist": [
+     0.194,
+     0.058,
+     0.076,
+     -0.056,
+     0.393,
+     -0.238
+    ],
+    "analyst": [
+     -0.388,
+     -0.206,
+     -0.319,
+     -0.169,
+     -0.252,
+     0.423
+    ]
+   },
+   "top1_by_archetype": {
+    "analyst": 1.0,
+    "fool": 1.0,
+    "ghost": 1.0,
+    "hedonist": 1.0,
+    "narcissist": 0.75,
+    "refugee": 1.0
+   },
+   "top1_by_perspective": {
+    "coded_outside": 0.917,
+    "coded_voice": 1.0
+   },
+   "median_rank_of_target_among_275": 2.0,
+   "mean_shift_norm": 43.14,
+   "mean_uncentred_cos_with_target": 0.2508
+  }
+ }
+}
