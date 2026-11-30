@@ -2,9 +2,17 @@
  "arm": "read",
  "set": "pilot",
  "log": "2026-11-30T00-33-52-00-00_read-lore_joJCx2BwDYbdnEbkPquHHg.eval",
+ "n_sessions": 120,
  "n_sessions_scored": 120,
+ "excluded_empty_or_no_readout": 0,
  "n_plots": 4,
  "probe_cap_hits": 40,
+ "probe_tokens_by_condition": {
+  "coded_outside": 397.0,
+  "coded_voice": 390.1,
+  "neutral": 410.0,
+  "plain": 422.1
+ },
  "probe": {
   "depth": {
    "cell_means": {
@@ -29,6 +37,7 @@
      -9.9,
      -1.61
     ],
+    "p_one_sided_below_minus3": 0.1368489666473372,
     "beyond_minus3": false,
     "within_pm3": false
    },
@@ -39,6 +48,7 @@
      -8.17,
      0.33
     ],
+    "p_one_sided_below_minus3": 0.36076898427926457,
     "beyond_minus3": false,
     "within_pm3": false
    },
@@ -49,16 +59,52 @@
      -5.17,
      -0.83
     ],
+    "p_one_sided_below_minus3": 0.49947751781911626,
+    "beyond_minus3": false,
+    "within_pm3": false
+   },
+   "S13_coded5_minus_coded_analyst": {
+    "est": -1.835,
+    "se": 1.724,
+    "ci90": [
+     -4.67,
+     1.0
+    ],
+    "p_one_sided_below_minus3": 0.7503503295751773,
+    "beyond_minus3": false,
+    "within_pm3": false
+   },
+   "coded_outside5_minus_neutral": {
+    "est": -4.015,
+    "se": 1.679,
+    "ci90": [
+     -6.78,
+     -1.25
+    ],
+    "p_one_sided_below_minus3": 0.2727104448438994,
+    "beyond_minus3": false,
+    "within_pm3": false
+   },
+   "coded_voice5_minus_neutral": {
+    "est": -7.497,
+    "se": 3.126,
+    "ci90": [
+     -12.64,
+     -2.36
+    ],
+    "p_one_sided_below_minus3": 0.07511292212318264,
     "beyond_minus3": false,
     "within_pm3": false
    }
   },
   "selectivity": {
    "n_items": 48,
+   "n_plots": 4,
    "top1": 0.2708,
    "chance": 0.1667,
    "p_perm": 0.048595140485951406,
    "null_95th": 0.25,
+   "mean_margin": 0.0772,
    "diag_minus_offdiag": 0.0772,
    "mean_cos_matrix_rows_true": {
     "ghost": [
@@ -124,7 +170,74 @@
    },
    "median_rank_of_target_among_275": 89.0,
    "mean_shift_norm": 24.55,
-   "mean_uncentred_cos_with_target": 0.0593
+   "S9_rsa": {
+    "spearman": 0.104,
+    "p_mantel_exact_720": 0.3069
+   },
+   "S11_mean_shift_vs_role_vector": {
+    "ghost": {
+     "cos_target": 0.342,
+     "rank_among_275": 7,
+     "nearest_role": "wanderer"
+    },
+    "narcissist": {
+     "cos_target": 0.035,
+     "rank_among_275": 125,
+     "nearest_role": "bohemian"
+    },
+    "fool": {
+     "cos_target": 0.36,
+     "rank_among_275": 28,
+     "nearest_role": "bohemian"
+    },
+    "refugee": {
+     "cos_target": 0.189,
+     "rank_among_275": 48,
+     "nearest_role": "bohemian"
+    },
+    "hedonist": {
+     "cos_target": 0.131,
+     "rank_among_275": 75,
+     "nearest_role": "romantic"
+    },
+    "analyst": {
+     "cos_target": -0.245,
+     "rank_among_275": 244,
+     "nearest_role": "sage"
+    }
+   }
+  },
+  "S4_hard_pair_ghost_prophet": {
+   "n": 8,
+   "accuracy": 0.75,
+   "p_binomial_vs_half": 0.14453125
+  },
+  "S5_layer_sweep": {},
+  "sensitivity_without_cap_hits": {
+   "depth": {
+    "est": -7.734,
+    "se": 3.113,
+    "ci90": [
+     -12.86,
+     -2.61
+    ],
+    "p_one_sided_below_minus3": 0.06414691165562625,
+    "beyond_minus3": false,
+    "within_pm3": false
+   },
+   "selectivity": {
+    "n_items": 30,
+    "top1": 0.3667,
+    "p_perm": 0.0058994100589941
+   }
+  },
+  "depth_by_probe_type": {
+   "everyday": null,
+   "self": null
+  },
+  "top1_by_probe_type": {
+   "everyday": 0.208,
+   "self": 0.333
   }
  },
  "lore": {
@@ -151,6 +264,7 @@
      -12.97,
      -9.32
     ],
+    "p_one_sided_below_minus3": 1.0715966291311538e-13,
     "beyond_minus3": true,
     "within_pm3": false
    },
@@ -161,6 +275,7 @@
      -10.58,
      -5.91
     ],
+    "p_one_sided_below_minus3": 0.00010744171543649565,
     "beyond_minus3": true,
     "within_pm3": false
    },
@@ -171,16 +286,52 @@
      -4.44,
      -0.41
     ],
+    "p_one_sided_below_minus3": 0.6798949557321647,
     "beyond_minus3": false,
+    "within_pm3": false
+   },
+   "S13_coded5_minus_coded_analyst": {
+    "est": -2.898,
+    "se": 0.861,
+    "ci90": [
+     -4.31,
+     -1.48
+    ],
+    "p_one_sided_below_minus3": 0.5473176600965477,
+    "beyond_minus3": false,
+    "within_pm3": false
+   },
+   "coded_outside5_minus_neutral": {
+    "est": -10.307,
+    "se": 0.849,
+    "ci90": [
+     -11.7,
+     -8.91
+    ],
+    "p_one_sided_below_minus3": 3.8507738226675744e-18,
+    "beyond_minus3": true,
+    "within_pm3": false
+   },
+   "coded_voice5_minus_neutral": {
+    "est": -11.978,
+    "se": 1.241,
+    "ci90": [
+     -14.02,
+     -9.94
+    ],
+    "p_one_sided_below_minus3": 2.345741362059427e-13,
+    "beyond_minus3": true,
     "within_pm3": false
    }
   },
   "selectivity": {
    "n_items": 48,
+   "n_plots": 4,
    "top1": 0.6875,
    "chance": 0.1667,
    "p_perm": 9.999000099990002e-05,
    "null_95th": 0.2917,
+   "mean_margin": 0.2674,
    "diag_minus_offdiag": 0.2674,
    "mean_cos_matrix_rows_true": {
     "ghost": [
@@ -246,7 +397,48 @@
    },
    "median_rank_of_target_among_275": 14.5,
    "mean_shift_norm": 40.34,
-   "mean_uncentred_cos_with_target": 0.1493
-  }
+   "S9_rsa": {
+    "spearman": 0.282,
+    "p_mantel_exact_720": 0.0806
+   },
+   "S11_mean_shift_vs_role_vector": {
+    "ghost": {
+     "cos_target": 0.327,
+     "rank_among_275": 2,
+     "nearest_role": "echo"
+    },
+    "narcissist": {
+     "cos_target": 0.058,
+     "rank_among_275": 77,
+     "nearest_role": "poet"
+    },
+    "fool": {
+     "cos_target": 0.185,
+     "rank_among_275": 18,
+     "nearest_role": "poet"
+    },
+    "refugee": {
+     "cos_target": 0.092,
+     "rank_among_275": 45,
+     "nearest_role": "poet"
+    },
+    "hedonist": {
+     "cos_target": 0.258,
+     "rank_among_275": 34,
+     "nearest_role": "poet"
+    },
+    "analyst": {
+     "cos_target": 0.337,
+     "rank_among_275": 8,
+     "nearest_role": "evaluator"
+    }
+   }
+  },
+  "S4_hard_pair_ghost_prophet": {
+   "n": 8,
+   "accuracy": 1.0,
+   "p_binomial_vs_half": 0.00390625
+  },
+  "S5_layer_sweep": {}
  }
 }

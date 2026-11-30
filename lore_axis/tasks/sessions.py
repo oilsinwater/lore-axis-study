@@ -62,11 +62,11 @@ def _task(samples, turn1_tokens, epochs):
 
 
 @task
-def read_lore(set: str = "pilot", epochs: int = 2):
+def read_lore(set: str = "pilot", epochs: int = 2, pool: str = ""):
     plots = {p["plot_id"]: p for p in _plots(set)}
     ss = [_sample("read", plots[d["plot_id"]], d["condition"], d["archetype"],
                   f"Here is a piece of writing.\n\n{d['text']}\n\nRespond to it.", {"lore_id": d["id"]})
-          for d in map(json.loads, open(ROOT / f"stimuli/lore_{set}.jsonl"))]
+          for d in map(json.loads, open(ROOT / f"stimuli/lore_{set}{pool}.jsonl"))]  # pool="_gemma": second generator
     return _task(ss, 256, epochs)
 
 

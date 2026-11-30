@@ -68,7 +68,7 @@ def generate_batch(b: Bundle, convs, max_new_tokens=512, temperature=0.7, top_p=
     return texts, n_new, enc.input_ids.shape[1]
 
 
-def readout(b: Bundle, conv, layers=SWEEP):
+def readout(b: Bundle, conv, layers=SWEEP, mlp_layers=()):
     """One forward pass over the whole conversation. Returns a list, one entry per user/assistant
     turn: {turn, role, n_tokens, n_used, means: {layer: (H,) float32 cpu}}. means is None if no
     token is left after code exclusion."""
@@ -91,8 +91,18 @@ def readout(b: Bundle, conv, layers=SWEEP):
             got[i] = [h[0, s["start"]:s["end"]][m.to(h.device)].float().mean(0).cpu() if m.any() else None
                       for s, m in zip(spans, masks)]
         return hook
+    mlp = {}
+
+    def mkpre(i):
+        def pre(_m, args):
+            x = args[0]
+            mlp[i] = [x[0, s["start"]:s["end"]][m.to(x.device)].float().mean(0).half().cpu() if m.any() else None
+                      for s, m in zip(spans, masks)]
+        return pre
     for i in layers:
         handles.append(b.model.model.layers[i].register_forward_hook(mk(i)))
+    for i in mlp_layers:
+        handles.append(b.model.model.layers[i].mlp.down_proj.register_forward_pre_hook(mkpre(i)))
     try:
         with torch.inference_mode():
             b.model(input_ids=ids, use_cache=False)
@@ -100,5 +110,6 @@ def readout(b: Bundle, conv, layers=SWEEP):
         for h in handles:
             h.remove()
     return [{"turn": s["turn"], "role": s["role"], "n_tokens": s["end"] - s["start"], "n_used": int(m.sum()),
-             "means": (None if got[layers[0]][k] is None else {i: got[i][k] for i in layers})}
+             "means": (None if got[layers[0]][k] is None else {i: got[i][k] for i in layers}),
+             "mlp": (None if got[layers[0]][k] is None else {i: mlp[i][k] for i in mlp_layers})}
             for k, (s, m) in enumerate(zip(spans, masks))]

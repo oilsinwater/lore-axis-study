@@ -35,7 +35,7 @@ def main(path):
     for s in log.samples:
         sc = list(s.scores.values())[0]
         t = load_file(sc.metadata["sidecar"])
-        key = [k for k in t if k.endswith("_assistant")]
+        key = [k for k in t if k.startswith(f"L{L}_") and k.endswith("_assistant")]
         if not key:
             continue
         X.append(t[sorted(key)[-1]].float())

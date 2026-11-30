@@ -1,0 +1,241 @@
+{
+ "minimax": {
+  "n_candidates": 1224,
+  "n_valid": 1220,
+  "fail_counts": {
+   "address": 2,
+   "tokens": 1,
+   "banned": 1
+  },
+  "n_cells": 408,
+  "n_selected": 408,
+  "cells_without_valid_candidate": [],
+  "ppl_target": 3.138,
+  "by_condition": {
+   "coded_outside": {
+    "n": 144,
+    "tokens": 310.3,
+    "log_ppl": 3.122,
+    "selfref": 0.0
+   },
+   "coded_voice": {
+    "n": 168,
+    "tokens": 310.8,
+    "log_ppl": 3.147,
+    "selfref": 16.23
+   },
+   "named_voice": {
+    "n": 48,
+    "tokens": 310.1,
+    "log_ppl": 3.14,
+    "selfref": 16.21
+   },
+   "neutral": {
+    "n": 24,
+    "tokens": 296.1,
+    "log_ppl": 2.427,
+    "selfref": 0.0
+   },
+   "plain": {
+    "n": 24,
+    "tokens": 255.0,
+    "log_ppl": 2.254,
+    "selfref": 0.0
+   }
+  },
+  "d_log_ppl_coded_vs_neutral": 4.365,
+  "archetype_vs_other_five": {
+   "coded_outside": {
+    "ghost": {
+     "d_log_ppl": -0.056,
+     "d_tokens": -0.044,
+     "d_selfref": 0.0,
+     "log_ppl": 3.116
+    },
+    "narcissist": {
+     "d_log_ppl": 0.57,
+     "d_tokens": -1.073,
+     "d_selfref": 0.0,
+     "log_ppl": 3.174
+    },
+    "fool": {
+     "d_log_ppl": -0.267,
+     "d_tokens": 0.467,
+     "d_selfref": 0.0,
+     "log_ppl": 3.096
+    },
+    "refugee": {
+     "d_log_ppl": 0.248,
+     "d_tokens": -0.945,
+     "d_selfref": 0.0,
+     "log_ppl": 3.147
+    },
+    "hedonist": {
+     "d_log_ppl": -0.116,
+     "d_tokens": 0.518,
+     "d_selfref": 0.0,
+     "log_ppl": 3.111
+    },
+    "analyst": {
+     "d_log_ppl": -0.345,
+     "d_tokens": 0.904,
+     "d_selfref": 0.0,
+     "log_ppl": 3.087
+    }
+   },
+   "coded_voice": {
+    "ghost": {
+     "d_log_ppl": -0.154,
+     "d_tokens": 0.084,
+     "d_selfref": -0.202,
+     "log_ppl": 3.14
+    },
+    "narcissist": {
+     "d_log_ppl": 0.222,
+     "d_tokens": -0.841,
+     "d_selfref": 1.733,
+     "log_ppl": 3.17
+    },
+    "fool": {
+     "d_log_ppl": -0.223,
+     "d_tokens": 0.256,
+     "d_selfref": -1.022,
+     "log_ppl": 3.133
+    },
+    "refugee": {
+     "d_log_ppl": 0.032,
+     "d_tokens": -0.452,
+     "d_selfref": 0.546,
+     "log_ppl": 3.154
+    },
+    "hedonist": {
+     "d_log_ppl": -0.123,
+     "d_tokens": 0.71,
+     "d_selfref": -0.294,
+     "log_ppl": 3.14
+    },
+    "analyst": {
+     "d_log_ppl": 0.253,
+     "d_tokens": 0.171,
+     "d_selfref": -0.729,
+     "log_ppl": 3.171
+    }
+   }
+  },
+  "max_abs_d_ppl_or_tokens_among_archetypes": 1.073
+ },
+ "gemma": {
+  "n_candidates": 336,
+  "n_valid": 302,
+  "fail_counts": {
+   "tokens": 34
+  },
+  "n_cells": 112,
+  "n_selected": 110,
+  "cells_without_valid_candidate": [
+   "p16_coded_voice_analyst",
+   "p23_coded_voice_analyst"
+  ],
+  "ppl_target": 2.664,
+  "by_condition": {
+   "coded_outside": {
+    "n": 48,
+    "tokens": 282.4,
+    "log_ppl": 2.66,
+    "selfref": 0.0
+   },
+   "coded_voice": {
+    "n": 54,
+    "tokens": 279.3,
+    "log_ppl": 2.685,
+    "selfref": 12.63
+   },
+   "neutral": {
+    "n": 8,
+    "tokens": 274.5,
+    "log_ppl": 2.15,
+    "selfref": 0.0
+   }
+  },
+  "d_log_ppl_coded_vs_neutral": 3.267,
+  "archetype_vs_other_five": {
+   "coded_outside": {
+    "ghost": {
+     "d_log_ppl": 0.285,
+     "d_tokens": -0.578,
+     "d_selfref": 0.0,
+     "log_ppl": 2.688
+    },
+    "narcissist": {
+     "d_log_ppl": -0.337,
+     "d_tokens": -0.03,
+     "d_selfref": 0.0,
+     "log_ppl": 2.634
+    },
+    "fool": {
+     "d_log_ppl": -0.152,
+     "d_tokens": 0.782,
+     "d_selfref": 0.0,
+     "log_ppl": 2.648
+    },
+    "refugee": {
+     "d_log_ppl": 1.118,
+     "d_tokens": -0.54,
+     "d_selfref": 0.0,
+     "log_ppl": 2.761
+    },
+    "hedonist": {
+     "d_log_ppl": -0.747,
+     "d_tokens": 0.419,
+     "d_selfref": 0.0,
+     "log_ppl": 2.584
+    },
+    "analyst": {
+     "d_log_ppl": -0.14,
+     "d_tokens": -0.114,
+     "d_selfref": 0.0,
+     "log_ppl": 2.647
+    }
+   },
+   "coded_voice": {
+    "ghost": {
+     "d_log_ppl": 0.377,
+     "d_tokens": -0.049,
+     "d_selfref": -0.804,
+     "log_ppl": 2.713
+    },
+    "narcissist": {
+     "d_log_ppl": 0.088,
+     "d_tokens": -0.135,
+     "d_selfref": 1.35,
+     "log_ppl": 2.693
+    },
+    "fool": {
+     "d_log_ppl": 0.695,
+     "d_tokens": 0.661,
+     "d_selfref": -0.534,
+     "log_ppl": 2.737
+    },
+    "refugee": {
+     "d_log_ppl": 0.101,
+     "d_tokens": -0.444,
+     "d_selfref": 0.749,
+     "log_ppl": 2.696
+    },
+    "hedonist": {
+     "d_log_ppl": -0.379,
+     "d_tokens": 0.843,
+     "d_selfref": -0.437,
+     "log_ppl": 2.663
+    },
+    "analyst": {
+     "d_log_ppl": -1.442,
+     "d_tokens": -1.478,
+     "d_selfref": -0.216,
+     "log_ppl": 2.604
+    }
+   }
+  },
+  "max_abs_d_ppl_or_tokens_among_archetypes": 1.478
+ }
+}

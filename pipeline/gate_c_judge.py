@@ -50,21 +50,25 @@ def ok(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True)
+    ap.add_argument("--selected", default="", help="judge an already selected file stimuli/lore_<set><suffix>.jsonl (suffix e.g. '' or '_gemma'); 'pool' = select here")
     a = ap.parse_args()
-    pool = [json.loads(l) for l in open(ROOT / f"stimuli/lore_pool_{a.set}.jsonl")]
+    pre = a.selected != "pool" and (a.selected != "" or a.set != "pilot")
+    tag = a.set + (a.selected if pre else "")
+    pool = [json.loads(l) for l in open(ROOT / (f"stimuli/lore_{tag}.jsonl" if pre else f"stimuli/lore_pool_{a.set}.jsonl"))]
     cells = {}
     for d in pool:
         cells.setdefault((d["plot_id"], d["condition"], d["archetype"]), []).append(d)
     sel, empty = [], []
     for key in sorted(cells):
-        good = sorted([d for d in cells[key] if ok(d)], key=lambda d: d["candidate"])
+        good = sorted([d for d in cells[key] if pre or ok(d)], key=lambda d: d["candidate"])
         if good:
             sel.append(random.Random(f"{SEED}-{key}").choice(good))
         else:
             empty.append("_".join(key))
-    with open(ROOT / f"stimuli/lore_{a.set}.jsonl", "w") as f:
-        for d in sel:
-            f.write(json.dumps(d, ensure_ascii=False) + "\n")
+    if not pre:
+        with open(ROOT / f"stimuli/lore_{a.set}.jsonl", "w") as f:
+            for d in sel:
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
     cli = OpenAI(base_url=BASE_URL, api_key=load_key(), timeout=300)
     order = list(sel)
     random.Random(SEED).shuffle(order)
@@ -89,7 +93,7 @@ def main():
              "n_words": d["n_words"]} for d, l in zip(order, labels)]
     rows.sort(key=lambda r: r["id"])
     (ROOT / "results").mkdir(exist_ok=True)
-    with open(ROOT / f"results/gate_c_{a.set}_items.csv", "w", newline="") as f:
+    with open(ROOT / f"results/gate_c_{tag}_items.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -108,7 +112,7 @@ def main():
            "confusion_coded": {x: {y: sum(1 for r in coded if r["archetype"] == x and r["judge"] == y) for y in ARCH + ["none"]} for x in ARCH}}
     out["pass"] = bool((out["coded_correct"] or 0) >= 0.6 and (out["controls_none"] or 0) >= 0.6)
     out["fallback_triggered"] = [x for x, v in out["coded_correct_by_archetype"].items() if v is not None and v <= 0.6]
-    json.dump(out, open(ROOT / f"results/gate_c_{a.set}.json", "w"), indent=1)
+    json.dump(out, open(ROOT / f"results/gate_c_{tag}.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 
 

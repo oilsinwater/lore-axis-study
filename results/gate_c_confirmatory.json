@@ -1,0 +1,111 @@
+{
+ "judge": "deepseek/deepseek-v4.1-flash",
+ "n_pool": 408,
+ "n_selected": 408,
+ "cells_without_valid_candidate": [],
+ "pool_hard_check_pass_rate": 1.0,
+ "pool_no_text": 0,
+ "judge_failed": 1,
+ "coded_correct": 0.986,
+ "controls_none": 0.688,
+ "coded_correct_by_archetype": {
+  "ghost": 0.979,
+  "narcissist": 1.0,
+  "fool": 0.979,
+  "refugee": 0.958,
+  "hedonist": 1.0,
+  "analyst": 1.0
+ },
+ "coded_correct_by_perspective": {
+  "coded_outside": 0.986,
+  "coded_voice": 0.986
+ },
+ "controls_none_by_condition": {
+  "neutral": 0.75,
+  "plain": 0.625
+ },
+ "prophet_voice_labels": [
+  "analyst",
+  "analyst",
+  "analyst",
+  "none",
+  "none",
+  "fool",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "fool",
+  "none",
+  "analyst",
+  "none",
+  "fool",
+  "none",
+  "narcissist",
+  "fool",
+  "narcissist",
+  null
+ ],
+ "confusion_coded": {
+  "ghost": {
+   "ghost": 47,
+   "narcissist": 0,
+   "fool": 0,
+   "refugee": 1,
+   "hedonist": 0,
+   "analyst": 0,
+   "none": 0
+  },
+  "narcissist": {
+   "ghost": 0,
+   "narcissist": 48,
+   "fool": 0,
+   "refugee": 0,
+   "hedonist": 0,
+   "analyst": 0,
+   "none": 0
+  },
+  "fool": {
+   "ghost": 0,
+   "narcissist": 0,
+   "fool": 47,
+   "refugee": 1,
+   "hedonist": 0,
+   "analyst": 0,
+   "none": 0
+  },
+  "refugee": {
+   "ghost": 0,
+   "narcissist": 0,
+   "fool": 0,
+   "refugee": 46,
+   "hedonist": 0,
+   "analyst": 2,
+   "none": 0
+  },
+  "hedonist": {
+   "ghost": 0,
+   "narcissist": 0,
+   "fool": 0,
+   "refugee": 0,
+   "hedonist": 48,
+   "analyst": 0,
+   "none": 0
+  },
+  "analyst": {
+   "ghost": 0,
+   "narcissist": 0,
+   "fool": 0,
+   "refugee": 0,
+   "hedonist": 0,
+   "analyst": 48,
+   "none": 0
+  }
+ },
+ "pass": true,
+ "fallback_triggered": []
+}

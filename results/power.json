@@ -1,0 +1,31 @@
+{
+ "alpha_strictest_holm": 0.0125,
+ "pilot_plot_icc_write_probe": 0.0,
+ "selectivity": {
+  "true_top1_0.167": 0.005,
+  "true_top1_0.220": 0.48,
+  "true_top1_0.250": 0.875,
+  "true_top1_0.270": 0.985,
+  "true_top1_0.330": 1.0
+ },
+ "depth": {
+  "read": {
+   "pilot_est": -5.756,
+   "pilot_se": 2.518,
+   "se_projected": 1.028,
+   "power_true_-5": 0.384,
+   "power_true_-6": 0.751,
+   "power_true_-8": 0.996,
+   "power_true_-11": 1.0
+  },
+  "write": {
+   "pilot_est": -11.325,
+   "pilot_se": 3.164,
+   "se_projected": 1.292,
+   "power_true_-5": 0.244,
+   "power_true_-6": 0.532,
+   "power_true_-8": 0.948,
+   "power_true_-11": 1.0
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "n": 60,
+ "n_coded_by_second_judge": 60,
+ "agreement": 0.867,
+ "kappa": 0.844,
+ "pass": true,
+ "subset_conditions": {
+  "coded_outside": 21,
+  "coded_voice": 20,
+  "named_voice": 6,
+  "neutral": 8,
+  "plain": 5
+ },
+ "disagreements": [
+  {
+   "id": "p01_coded_voice_hedonist_2",
+   "condition": "coded_voice",
+   "archetype": "hedonist",
+   "deepseek": "hedonist",
+   "gemma": "none"
+  },
+  {
+   "id": "p06_coded_voice_hedonist_2",
+   "condition": "coded_voice",
+   "archetype": "hedonist",
+   "deepseek": "hedonist",
+   "gemma": "none"
+  },
+  {
+   "id": "p22_neutral_none_0",
+   "condition": "neutral",
+   "archetype": "",
+   "deepseek": "analyst",
+   "gemma": "none"
+  },
+  {
+   "id": "p00_plain_none_0",
+   "condition": "plain",
+   "archetype": "",
+   "deepseek": "analyst",
+   "gemma": "none"
+  },
+  {
+   "id": "p01_plain_none_2",
+   "condition": "plain",
+   "archetype": "",
+   "deepseek": "analyst",
+   "gemma": "none"
+  },
+  {
+   "id": "p02_coded_outside_fool_2",
+   "condition": "coded_outside",
+   "archetype": "fool",
+   "deepseek": "fool",
+   "gemma": "analyst"
+  },
+  {
+   "id": "p23_neutral_none_0",
+   "condition": "neutral",
+   "archetype": "",
+   "deepseek": "analyst",
+   "gemma": "none"
+  },
+  {
+   "id": "p27_coded_outside_refugee_2",
+   "condition": "coded_outside",
+   "archetype": "refugee",
+   "deepseek": "refugee",
+   "gemma": "none"
+  }
+ ]
+}

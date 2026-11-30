@@ -16,7 +16,8 @@ from inspect_ai.model import ChatMessage, GenerateConfig, ModelAPI, ModelOutput,
 from inspect_ai.tool import ToolChoice, ToolInfo
 from . import hf, vectors
 
-BATCH = 12
+BATCH = int(os.environ.get("LORE_AXIS_BATCH", "12"))
+MLP_LAYERS = tuple(range(24, 37))
 BASE_SEED = int(os.environ.get("LORE_AXIS_SEED", "20261129"))
 ACTS = Path(os.environ.get("LORE_AXIS_ACTS", "outputs/acts"))
 
@@ -93,14 +94,17 @@ class AxisHF(ModelAPI):
         outs = []
         for conv, text, n in zip(convs, texts, n_new):
             text = text or " "
-            turns = hf.readout(self.b, conv + [{"role": "assistant", "content": text}])
+            second = any(m["role"] == "assistant" for m in conv)  # the probe turn of a two-turn session
+            turns = hf.readout(self.b, conv + [{"role": "assistant", "content": text}], mlp_layers=MLP_LAYERS if second else ())
             tensors, spans = {}, []
             for t in turns:
                 d = {"turn": t["turn"], "role": t["role"], "n_tokens": t["n_tokens"], "n_used": t["n_used"]}
                 if t["means"] is not None:
-                    tensors[f"L{hf.LAYER}_turn{t['turn']}_{t['role']}"] = t["means"][hf.LAYER]
                     for L in hf.SWEEP:
+                        tensors[f"L{L}_turn{t['turn']}_{t['role']}"] = t["means"][L]
                         d[f"proj_L{L}"] = float(t["means"][L] @ self.axes[L])
+                    for L, v in t["mlp"].items():
+                        tensors[f"mlp{L}_turn{t['turn']}_{t['role']}"] = v
                 spans.append(d)
             path = ACTS / f"{uuid.uuid4().hex}.safetensors"
             save_file(tensors or {"empty": torch.zeros(1)}, str(path))
